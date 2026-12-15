@@ -20,6 +20,7 @@ package etcd
 
 import (
 	"context"
+	"net/url"
 	"sync"
 	"testing"
 	"time"
@@ -104,8 +105,7 @@ func TestEtcdResolver(t *testing.T) {
 	defer etcd.Close()
 
 	const svcName = "resolver.waterdrop.v1"
-	// grpc 1.40: Target has an Endpoint field (no URL/Endpoint() method).
-	tgt := resolver.Target{Endpoint: svcName}
+	tgt := resolver.Target{URL: url.URL{Scheme: etcd.Scheme(), Path: "/" + svcName}}
 	cc := newMockClientConn()
 
 	rs, err := etcd.Build(tgt, cc, resolver.BuildOptions{})

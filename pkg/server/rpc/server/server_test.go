@@ -27,7 +27,7 @@ import (
 	"github.com/UnderTreeTech/waterdrop/pkg/server/rpc/config"
 
 	"github.com/stretchr/testify/assert"
-	"google.golang.org/grpc/test/grpc_testing"
+	"google.golang.org/grpc/interop/grpc_testing"
 
 	"github.com/UnderTreeTech/waterdrop/pkg/log"
 )

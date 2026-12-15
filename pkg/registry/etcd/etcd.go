@@ -238,7 +238,7 @@ func (e *EtcdRegistry) Close() {
 // Build watch service changes.
 // Resolver Segment
 func (e *EtcdRegistry) Build(target resolver.Target, cc resolver.ClientConn, _ resolver.BuildOptions) (resolver.Resolver, error) {
-	watchKey := fmt.Sprintf("/%s/%s/", e.config.Prefix, target.Endpoint)
+	watchKey := fmt.Sprintf("/%s/%s/", e.config.Prefix, target.Endpoint())
 
 	ctx, cancel := context.WithCancel(context.Background())
 	r := &etcdResolver{
